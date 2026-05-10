@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Food Delivery App</title>
+
+<style>
+
+/* ===== GLOBAL STYLES ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+.bg-animate {
+    background: linear-gradient(-45deg, #ff6b6b, #feca57, #48dbfb, #1dd1a1);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    height: 100vh;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0%}
+    50% {background-position: 100%}
+    100% {background-position: 0%}
+}
+
+/* ===== LOGIN ===== */
+.login-container {
+    width: 350px;
+    margin: 120px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: fadeIn 2s;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 12px 20px;
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ee5253;
+}
+
+/* ===== FOOD SECTION ===== */
+#homePage {
+    display: none;
+    padding: 20px;
+}
+
+.food-container {
+    text-align: center;
+}
+
+.food-card {
+    width: 220px;
+    padding: 15px;
+    margin: 20px;
+    background: white;
+    border-radius: 15px;
+    display: inline-block;
+    transition: 0.4s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.food-card:hover {
+    transform: scale(1.1) rotate(2deg);
+}
+
+/* ===== CART ===== */
+#cartBox {
+    position: fixed;
+    right: 10px;
+    top: 10px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    width: 250px;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-30px);}
+    to {opacity: 1;}
+}
+
+/* ===== DARK MODE ===== */
+.dark {
+    background: #222;
+    color: white;
+}
+
+</style>
+</head>
+
+<body class="bg-animate">
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage" class="login-container">
+    <h2>🍔 Food Delivery Login</h2>
+
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+
+    <p id="error" style="color:red;"></p>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="homePage">
+
+<h1 style="text-align:center;">🍕 Welcome to Food Store</h1>
+
+<button onclick="toggleDark()">🌙 Dark Mode</button>
+
+<div class="food-container">
+
+    <div class="food-card">
+        <h3>Pizza</h3>
+        <p>₹299</p>
+        <button onclick="addToCart('Pizza',299)">Add</button>
+    </div>
+
+    <div class="food-card">
+        <h3>Burger</h3>
+        <p>₹149</p>
+        <button onclick="addToCart('Burger',149)">Add</button>
+    </div>
+
+    <div class="food-card">
+        <h3>Pasta</h3>
+        <p>₹199</p>
+        <button onclick="addToCart('Pasta',199)">Add</button>
+    </div>
+
+    <div class="food-card">
+        <h3>Fries</h3>
+        <p>₹99</p>
+        <button onclick="addToCart('Fries',99)">Add</button>
+    </div>
+
+</div>
+
+</div>
+
+<!-- ===== CART ===== -->
+<div id="cartBox">
+    <h3>🛒 Cart</h3>
+    <ul id="cartItems"></ul>
+    <h4 id="total">Total: ₹0</h4>
+</div>
+
+<script>
+
+/* ===== LOGIN SYSTEM ===== */
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user === "admin" && pass === "1234") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("homePage").style.display = "block";
+    } else {
+        document.getElementById("error").innerText = "Invalid Login!";
+    }
+}
+
+/* ===== CART SYSTEM ===== */
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+    cart.push(name);
+    total += price;
+
+    let li = document.createElement("li");
+    li.innerText = name + " - ₹" + price;
+
+    document.getElementById("cartItems").appendChild(li);
+    document.getElementById("total").innerText = "Total: ₹" + total;
+}
+
+/* ===== DARK MODE ===== */
+function toggleDark() {
+    document.body.classList.toggle("dark");
+}
+
+/* ===== ANIMATION ===== */
+document.addEventListener("DOMContentLoaded", () => {
+    let cards = document.querySelectorAll(".food-card");
+
+    cards.forEach((card, i) => {
+        card.style.opacity = "0";
+        setTimeout(() => {
+            card.style.transition = "1s";
+            card.style.opacity = "1";
+        }, i * 200);
+    });
+});
+
+/* ===== BONUS FEATURES ===== */
+setTimeout(() => {
+    alert("🎉 Welcome to Food Delivery App!");
+}, 1000);
+
+</script>
+
+</body>
+</html>
